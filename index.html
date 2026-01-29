@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Energy Life Simulation</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-gray-900 overflow-hidden">
+
+    <div id="start-screen" class="fixed inset-0 z-[100] bg-gray-900/90 flex items-center justify-center p-4 backdrop-blur-sm">
+        <div class="bg-white rounded-3xl p-8 max-w-lg w-full shadow-2xl">
+            <h1 id="creator-title" class="text-3xl font-black mb-2 text-gray-800 text-center uppercase tracking-tighter">Enter World</h1>
+            <div class="flex flex-col gap-6 mt-6">
+                <div>
+                    <label class="block text-xs font-black text-gray-400 uppercase mb-2">Name</label>
+                    <input type="text" id="input-name" placeholder="닉네임 입력" class="w-full px-4 py-3 border-2 border-gray-100 rounded-2xl outline-none font-bold focus:border-blue-500">
+                </div>
+                <div>
+                    <label class="block text-xs font-black text-gray-400 uppercase mb-2">Skin Color</label>
+                    <div class="flex flex-wrap gap-3">
+                        <button onclick="setCustom('skin', '#fdbcb4')" class="w-9 h-9 rounded-full bg-[#fdbcb4] border-2 border-white shadow-sm hover:scale-110 transition"></button>
+                        <button onclick="setCustom('skin', '#ffdbac')" class="w-9 h-9 rounded-full bg-[#ffdbac] border-2 border-white shadow-sm hover:scale-110 transition"></button>
+                        <button onclick="setCustom('skin', '#e0ac69')" class="w-9 h-9 rounded-full bg-[#e0ac69] border-2 border-white shadow-sm hover:scale-110 transition"></button>
+                        <button onclick="setCustom('skin', '#8d5524')" class="w-9 h-9 rounded-full bg-[#8d5524] border-2 border-white shadow-sm hover:scale-110 transition"></button>
+                        <button onclick="setCustom('skin', '#c68642')" class="w-9 h-9 rounded-full bg-[#c68642] border-2 border-white shadow-sm hover:scale-110 transition"></button>
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-black text-gray-400 uppercase mb-2">Outfit Color</label>
+                    <div class="flex flex-wrap gap-3">
+                        <button onclick="setCustom('clothes', '#3b82f6')" class="w-9 h-9 rounded-full bg-[#3b82f6] border-2 border-white shadow-sm hover:scale-110 transition"></button>
+                        <button onclick="setCustom('clothes', '#ef4444')" class="w-9 h-9 rounded-full bg-[#ef4444] border-2 border-white shadow-sm hover:scale-110 transition"></button>
+                        <button onclick="setCustom('clothes', '#10b981')" class="w-9 h-9 rounded-full bg-[#10b981] border-2 border-white shadow-sm hover:scale-110 transition"></button>
+                        <button onclick="setCustom('clothes', '#f59e0b')" class="w-9 h-9 rounded-full bg-[#f59e0b] border-2 border-white shadow-sm hover:scale-110 transition"></button>
+                        <button onclick="setCustom('clothes', '#8b5cf6')" class="w-9 h-9 rounded-full bg-[#8b5cf6] border-2 border-white shadow-sm hover:scale-110 transition"></button>
+                        <button onclick="setCustom('clothes', '#1f2937')" class="w-9 h-9 rounded-full bg-[#1f2937] border-2 border-white shadow-sm hover:scale-110 transition"></button>
+                    </div>
+                </div>
+                <button onclick="createCharacter()" class="mt-4 bg-gray-900 text-white py-4 rounded-2xl text-xl font-black hover:bg-blue-600 transition shadow-xl">START</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="app" class="hidden w-full h-screen flex flex-col transition-all duration-700">
+        <div id="scene-container" class="flex-1 relative overflow-hidden select-none">
+            <div class="absolute top-6 left-1/2 transform -translate-x-1/2 z-50 flex flex-col items-center gap-4">
+                <div class="flex gap-1 bg-white/80 p-1.5 rounded-2xl shadow-2xl backdrop-blur-md border border-white">
+                    <button onclick="setPlace('home')" id="place-home" class="place-btn px-6 py-2.5 rounded-xl font-black text-sm transition-all duration-300">🏠 HOME</button>
+                    <button onclick="setPlace('outdoor')" id="place-outdoor" class="place-btn px-6 py-2.5 rounded-xl font-black text-sm transition-all duration-300">🏢 OUTDOOR</button>
+                    <button onclick="setPlace('nature')" id="place-nature" class="place-btn px-6 py-2.5 rounded-xl font-black text-sm transition-all duration-300">🌳 NATURE</button>
+                    <button onclick="openFriendCreator()" class="ml-2 bg-yellow-400 text-yellow-900 px-5 py-2.5 rounded-xl font-black text-sm hover:bg-yellow-300 transition">+ FRIEND</button>
+                </div>
+            </div>
+
+            <div class="absolute top-6 right-6 bg-white/90 p-4 rounded-2xl shadow-xl z-50 min-w-[160px] border border-white">
+                <div class="flex justify-between items-end mb-2">
+                    <span class="text-[10px] font-black text-gray-400 uppercase tracking-widest">Energy</span>
+                    <span id="happiness-val" class="text-2xl font-black text-gray-800">50</span>
+                </div>
+                <div class="w-full h-2.5 bg-gray-100 rounded-full overflow-hidden border">
+                    <div id="happiness-bar" class="h-full bg-gradient-to-r from-red-500 via-yellow-400 to-green-500 transition-all duration-500" style="width: 50%"></div>
+                </div>
+            </div>
+
+            <div id="char-layer"></div>
+            <div id="item-layer"></div>
+        </div>
+
+        <div class="bg-white border-t border-gray-100 p-6 shadow-lg">
+            <div id="controls-container" class="flex justify-center gap-10"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
+
